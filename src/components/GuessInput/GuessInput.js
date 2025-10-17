@@ -1,12 +1,12 @@
 import React from "react";
 
-function GuessInput() {
-  const [guess, setGuess] = React.useState("");
+function GuessInput({ addGuess }) {
+  const [guess, setGuess] = React.useState({ value: "" });
 
   function handleSubmit(event) {
     event.preventDefault();
-    console.log({ guess });
-    setGuess("");
+    addGuess(guess);
+    setGuess({ value: "" });
   }
 
   return (
@@ -14,9 +14,15 @@ function GuessInput() {
       <label htmlFor="guess-input">Enter guess:</label>
       <input
         id="guess-input"
-        pattern="[A-Za-z]{5}"
-        value={guess}
-        onChange={(event) => setGuess(event.target.value.toUpperCase())}
+        pattern="[\p{L}\s]{5}"
+        required={true}
+        value={guess.value}
+        onChange={(event) =>
+          setGuess({
+            id: crypto.randomUUID(),
+            value: event.target.value.toUpperCase(),
+          })
+        }
       />
     </form>
   );
