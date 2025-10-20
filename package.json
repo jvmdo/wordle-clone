@@ -1,8 +1,9 @@
 {
-  "name": "word-game",
+  "name": "wordle-clone",
   "version": "0.1.0",
   "private": true,
-  "author": "Josh Comeau <me@joshwcomeau.com>",
+  "author": "João Oliveira <deoliveira.jvm@gmail.com",
+  "description": "Project 01 from Joy of React by Josh Comeau",
   "dependencies": {
     "eslint": "8.49.0",
     "eslint-config-react-app": "7.0.1",

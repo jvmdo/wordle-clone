@@ -16,6 +16,7 @@ function GuessInput({ addGuess, disabled }) {
         id="guess-input"
         pattern="[\p{L}\s]{5}"
         required={true}
+        autoFocus={true}
         value={guess}
         onChange={(event) => setGuess(event.target.value.toUpperCase())}
         disabled={disabled}
