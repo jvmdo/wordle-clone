@@ -4,8 +4,9 @@ import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput/GuessInput";
 import GuessResults from "../GuessResults/GuessResults";
-import Banner from "../Banner/Banner";
 import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
+import HappyBanner from "../HappyBanner/HappyBanner";
+import SadBanner from "../SadBanner/SadBanner";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -29,9 +30,12 @@ function Game() {
     <>
       <GuessResults guesses={guesses} answer={answer} />
       <GuessInput addGuess={addGuess} disabled={isGameOver} />
-      {isGameOver && (
-        <Banner answer={answer} rounds={rounds} isWinner={isWinner} />
-      )}
+      {isGameOver &&
+        (isWinner ? (
+          <HappyBanner rounds={rounds} />
+        ) : (
+          <SadBanner answer={answer} />
+        ))}
     </>
   );
 }
