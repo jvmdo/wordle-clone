@@ -5,6 +5,7 @@ import { WORDS } from "../../data";
 import GuessInput from "../GuessInput/GuessInput";
 import GuessResults from "../GuessResults/GuessResults";
 import Banner from "../Banner/Banner";
+import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -21,19 +22,16 @@ function Game() {
   }
 
   const rounds = guesses.length;
-  let won = false;
-
-  if (guesses.some((guess) => guess === answer) && rounds < 6) {
-    won = true;
-  }
-
-  const isGameOver = rounds >= 6 || won;
+  const isWinner = guesses.includes(answer);
+  const isGameOver = isWinner || rounds >= NUM_OF_GUESSES_ALLOWED;
 
   return (
     <>
       <GuessResults guesses={guesses} answer={answer} />
       <GuessInput addGuess={addGuess} disabled={isGameOver} />
-      {isGameOver && <Banner answer={answer} rounds={rounds} isWinner={won} />}
+      {isGameOver && (
+        <Banner answer={answer} rounds={rounds} isWinner={isWinner} />
+      )}
     </>
   );
 }
