@@ -1,4 +1,5 @@
 import React from "react";
+
 import { NUM_OF_CHARACTERS } from "../../constants";
 
 const COLUMNS = Array.from({ length: NUM_OF_CHARACTERS }, (_, index) => ({
@@ -6,17 +7,20 @@ const COLUMNS = Array.from({ length: NUM_OF_CHARACTERS }, (_, index) => ({
   index,
 }));
 
-function Guess({ guess, match }) {
+function Cell({ children, result, index }) {
+  const statusColor = result?.[index].status ?? "";
+
+  return <span className={`cell ${statusColor}`}>{children}</span>;
+}
+
+function Guess({ guess, result }) {
   return (
     <p className="guess">
-      {COLUMNS.map(({ id, index }) => {
-        const statusColor = match?.[index].status ?? "";
-        return (
-          <span key={id} className={`cell ${statusColor}`}>
-            {guess?.[index]}
-          </span>
-        );
-      })}
+      {COLUMNS.map(({ id, index }) => (
+        <Cell key={id} result={result} index={index}>
+          {guess?.[index]}
+        </Cell>
+      ))}
     </p>
   );
 }

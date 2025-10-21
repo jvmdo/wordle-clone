@@ -10,12 +10,12 @@ const ROWS = range(0, NUM_OF_GUESSES_ALLOWED).map((_, index) => ({
 }));
 
 function GuessResults({ guesses, answer }) {
-  const matches = guesses.map((guess) => checkGuess(guess, answer));
+  const guessResults = guesses.map((guess) => checkGuess(guess, answer));
 
   return (
     <div className="guess-results">
       {ROWS.map(({ id, index }) => (
-        <Guess key={id} guess={guesses[index]} match={matches[index]} />
+        <Guess key={id} guess={guesses[index]} result={guessResults[index]} />
       ))}
     </div>
   );
